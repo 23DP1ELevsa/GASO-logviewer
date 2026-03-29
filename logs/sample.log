@@ -1,0 +1,77 @@
+2025-08-20 10:15:22 [INFO] User logged in successfully
+2025-08-20 10:17:03 [WARNING] Disk usage is above 80 percent
+2025-08-20 10:18:44 [ERROR] Database connection failed
+2025-08-20 10:19:02 [DEBUG] Debugging user session token
+2025-08-20 10:20:11 [INFO] File uploaded successfully
+2025-08-21 09:02:17 [ERROR] Login failed because password is invalid
+2025-08-21 09:15:48 [WARNING] API response time is slow
+2025-08-21 11:42:00 [INFO] New report generated
+2025-08-21 12:05:33 [DEBUG] Query execution took 120ms
+2025-08-22 08:11:01 [ERROR] Email sending failed
+2025-08-22 08:45:12 [INFO] Background task completed
+2025-08-22 14:30:00 [WARNING] Memory usage is increasing
+
+2025-08-20 10:15:22 [INFO] User logged in successfully
+2025-08-20 10:17:03 [WARNING] Disk usage is above 80 percent
+2025-08-20 10:18:44 [ERROR] Database connection failed
+2025-08-20 10:19:02 [DEBUG] Debugging user session token
+2025-08-20 10:20:11 [CRITICAL] Payment service is down
+2025-08-20 10:21:11 [NOTICE] Background worker restarted
+2025-08-20 10:22:11 [INFO] User 192.168.1.25 opened dashboard
+2025-08-20 10:23:11 [ERROR] Cannot connect to API from 10.0.0.5
+
+2025-08-21 09:00:00 [INFO] Daily report started
+2025-08-21 09:02:17 [ERROR] Login failed because password is invalid
+2025-08-21 09:15:48 [WARNING] API response time is slow
+2025-08-21 11:42:00 [INFO] New report generated
+2025-08-21 12:05:33 [DEBUG] Query execution took 120ms
+2025-08-21 12:30:00 [NOTICE] Cache refreshed
+2025-08-21 13:10:10 [CRITICAL] Main database is not responding
+
+[20-Aug-2025 10:15:22] ERROR: Database connection failed
+[20-Aug-2025 10:16:01] WARNING: Disk usage is high
+[20-Aug-2025 10:16:55] INFO: User logged in
+[20-Aug-2025 10:17:31] DEBUG: Session check started
+[20-Aug-2025 10:18:02] NOTICE: Queue worker restarted
+[20-Aug-2025 10:19:11] CRITICAL: Payment gateway timeout
+
+Aug 20 10:15:22 server apache[123]: File not found
+Aug 20 10:16:22 server nginx[345]: ERROR upstream timeout from 172.16.0.10
+Aug 20 10:17:22 server kernel[111]: WARNING cpu temperature high
+Aug 20 10:18:22 server sshd[999]: INFO user admin logged in from 192.168.0.20
+Aug 20 10:19:22 server php-fpm[777]: DEBUG worker started
+Aug 20 10:20:22 server cron[555]: NOTICE scheduled job completed
+Aug 20 10:21:22 server mysql[888]: CRITICAL storage engine failure
+
+ERROR: Database connection failed
+WARNING: Disk usage high
+INFO: User logged in successfully
+DEBUG: Debug message started
+NOTICE: Cache warmup complete
+CRITICAL: Application crashed unexpectedly
+
+[ERROR] Database connection failed
+[WARNING] Disk usage high
+[INFO] User logged in
+[DEBUG] Query plan generated
+[NOTICE] Config reloaded
+[CRITICAL] Node is unreachable
+
+2025-08-22 08:11:01 ERROR Email sending failed
+2025-08-22 08:12:12 WARNING Memory usage is high
+2025-08-22 08:13:13 INFO Export finished
+2025-08-22 08:14:14 DEBUG Worker heartbeat
+2025-08-22 08:15:15 NOTICE Daily sync finished
+2025-08-22 08:16:16 CRITICAL Primary storage offline
+
+192.168.1.10 - - [20/Aug/2025:10:15:22 +0000] "GET /index.php HTTP/1.1" 200 1234
+192.168.1.11 - - [20/Aug/2025:10:16:22 +0000] "POST /login HTTP/1.1" 302 532
+192.168.1.12 - - [20/Aug/2025:10:17:22 +0000] "GET /admin HTTP/1.1" 404 1002
+192.168.1.13 - - [20/Aug/2025:10:18:22 +0000] "GET /api/users HTTP/1.1" 500 98
+192.168.1.14 - - [20/Aug/2025:10:19:22 +0000] "GET /reports HTTP/1.1" 200 1900
+
+Random line without clear format
+Something bad happened but format is weird
+FATAL exception while processing request
+Warn user session almost expired
+Info service started

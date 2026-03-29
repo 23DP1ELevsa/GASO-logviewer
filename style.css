@@ -1,0 +1,386 @@
+/* --------------------------------------------------
+   Pamata stili
+-------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 8px;
+    font-size: 32px;
+}
+
+.subtitle {
+    margin-bottom: 24px;
+    color: #6b7280;
+}
+
+/* --------------------------------------------------
+   Filtru forma
+-------------------------------------------------- */
+.filter-form {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.filter-section {
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid rgb(212, 212, 212);
+    border-radius: 14px;
+    background: linear-gradient(135deg,  white 0%, white 100%);
+}
+
+.filter-section-title {
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.filter-section-subtitle {
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.filter-section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* --------------------------------------------------
+   Pogas
+-------------------------------------------------- */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.btn-secondary:hover {
+    background: #d1d5db;
+}
+
+/* --------------------------------------------------
+   Paziņojumu bloki
+-------------------------------------------------- */
+.alert {
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.format-info {
+    background: #eef6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* --------------------------------------------------
+   Kopsavilkuma informācijas bloks
+-------------------------------------------------- */
+.info-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.info-box {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    border: 1px solid #dbeafe;
+    border-left: 6px solid #2563eb;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.info-box-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #6b7280;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.info-box-value {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e3a8a;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+/* --------------------------------------------------
+   Statistikas kartītes
+-------------------------------------------------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.stat-label {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.error-card {
+    border-left: 6px solid #dc2626;
+}
+
+.warning-card {
+    border-left: 6px solid #f59e0b;
+}
+
+.info-card {
+    border-left: 6px solid #2563eb;
+}
+
+.debug-card {
+    border-left: 6px solid #6b7280;
+}
+
+.critical-card {
+    border-left: 6px solid #7f1d1d;
+}
+
+.notice-card {
+    border-left: 6px solid #0f766e;
+}
+
+.unknown-card {
+    border-left: 6px solid #9ca3af;
+}
+
+/* --------------------------------------------------
+   Tabula
+-------------------------------------------------- */
+.table-wrapper {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #111827;
+    color: white;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+tr:hover {
+    background: #f9fafb;
+}
+
+.empty-cell {
+    text-align: center;
+    color: #6b7280;
+    padding: 30px;
+}
+
+/* --------------------------------------------------
+   Rindu fona krāsas pēc līmeņa
+-------------------------------------------------- */
+.level-error {
+    background: #fef2f2;
+}
+
+.level-warning {
+    background: #fffbeb;
+}
+
+.level-info {
+    background: #eff6ff;
+}
+
+.level-debug {
+    background: #f3f4f6;
+}
+
+.level-critical {
+    background: #fee2e2;
+}
+
+.level-notice {
+    background: #ecfeff;
+}
+
+.level-unknown {
+    background: #fafafa;
+}
+
+/* --------------------------------------------------
+   Līmeņu marķieri (badge)
+-------------------------------------------------- */
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-error {
+    background: #dc2626;
+    color: white;
+}
+
+.badge-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.badge-info {
+    background: #2563eb;
+    color: white;
+}
+
+.badge-debug {
+    background: #6b7280;
+    color: white;
+}
+
+.badge-critical {
+    background: #7f1d1d;
+    color: white;
+}
+
+.badge-notice {
+    background: #0f766e;
+    color: white;
+}
+
+.badge-unknown {
+    background: #9ca3af;
+    color: white;
+}
+
+.btn-success {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #15803d;
+}
+
+.log-message {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+    background: transparent;
+}
