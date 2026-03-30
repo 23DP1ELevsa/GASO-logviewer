@@ -13,27 +13,40 @@ function e(string $value): string
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
+function normalizeLogLevel(string $level): string
+{
+    return match (strtoupper(trim($level))) {
+        'EMERGENCY', 'ALERT', 'CRITICAL', 'FATAL' => 'CRITICAL',
+        'ERROR', 'ERR' => 'ERROR',
+        'WARNING', 'WARN' => 'WARNING',
+        'NOTICE' => 'NOTICE',
+        'INFO', 'INFORMATION' => 'INFO',
+        'DEBUG', 'TRACE' => 'DEBUG',
+        default => 'UNKNOWN',
+    };
+}
+
 function detectLevelFromText(string $text): string
 {
     $textUpper = strtoupper($text);
 
-    if (str_contains($textUpper, 'CRITICAL') || str_contains($textUpper, 'FATAL')) {
-        return 'CRITICAL';
+    if (str_contains($textUpper, 'EMERGENCY') || str_contains($textUpper, 'ALERT') || str_contains($textUpper, 'CRITICAL') || str_contains($textUpper, 'FATAL')) {
+        return normalizeLogLevel('CRITICAL');
     }
-    if (str_contains($textUpper, 'ERROR')) {
-        return 'ERROR';
+    if (str_contains($textUpper, 'ERROR') || str_contains($textUpper, 'ERR')) {
+        return normalizeLogLevel('ERROR');
     }
     if (str_contains($textUpper, 'WARNING') || str_contains($textUpper, 'WARN')) {
-        return 'WARNING';
+        return normalizeLogLevel('WARNING');
     }
     if (str_contains($textUpper, 'NOTICE')) {
-        return 'NOTICE';
+        return normalizeLogLevel('NOTICE');
     }
-    if (str_contains($textUpper, 'INFO')) {
-        return 'INFO';
+    if (str_contains($textUpper, 'INFO') || str_contains($textUpper, 'INFORMATION')) {
+        return normalizeLogLevel('INFO');
     }
-    if (str_contains($textUpper, 'DEBUG')) {
-        return 'DEBUG';
+    if (str_contains($textUpper, 'DEBUG') || str_contains($textUpper, 'TRACE')) {
+        return normalizeLogLevel('DEBUG');
     }
 
     return 'UNKNOWN';
@@ -62,6 +75,47 @@ function convertSyslogDateToIso(string $month, string $day, string $year): strin
     return '';
 }
 
+function convertApacheErrorDateTime(string $datetime): ?DateTime
+{
+    $dateTime = DateTime::createFromFormat('D M d H:i:s Y', $datetime);
+
+    if ($dateTime instanceof DateTime) {
+        return $dateTime;
+    }
+
+    return null;
+}
+
+function convertDateTimeByFormats(string $datetime, array $formats): ?DateTime
+{
+    foreach ($formats as $format) {
+        $dateTime = DateTime::createFromFormat($format, $datetime);
+
+        if ($dateTime instanceof DateTime) {
+            return $dateTime;
+        }
+    }
+
+    try {
+        return new DateTime($datetime);
+    } catch (Exception) {
+        return null;
+    }
+}
+
+function buildParsedRowFromDateTime(?DateTime $dateTime, string $level, string $message, string $entry, string $format): array
+{
+    return [
+        'datetime' => $dateTime instanceof DateTime ? $dateTime->format('Y-m-d H:i:s') : '',
+        'date'     => $dateTime instanceof DateTime ? $dateTime->format('Y-m-d') : '',
+        'time'     => $dateTime instanceof DateTime ? $dateTime->format('H:i:s') : '',
+        'level'    => normalizeLogLevel($level),
+        'message'  => $message,
+        'raw'      => $entry,
+        'format'   => $format,
+    ];
+}
+
 function normalizeFilterTime(string $time): string
 {
     $time = trim($time);
@@ -85,6 +139,12 @@ function getKnownLogFormats(): array
 {
     return [
         'custom_bracket',
+        'laravel',
+        'apache_error',
+        'nginx_error',
+        'java_log',
+        'iso8601_level',
+        'json_log',
         'php_error',
         'syslog',
         'level_colon',
@@ -100,6 +160,12 @@ function isKnownLogStart(string $line): bool
 
     $patterns = [
         '/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+\[[A-Z]+\]/',
+        '/^\[\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\]\s+[\w\-.]+\.(ERROR|WARNING|INFO|DEBUG|CRITICAL|NOTICE):/i',
+        '/^\[[A-Z][a-z]{2}\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}\]\s+\[(error|warn|warning|info|debug|critical|notice)\]\s+/i',
+        '/^\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}:\d{2}\s+\[(error|warn|warning|info|debug|critical|notice)\]\s+\d+\#\d+:/i',
+        '/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2},\d{3}\s+[A-Z]+\s+\[[^\]]+\]\s+[\w.$-]+\s+-\s+.+$/',
+        '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+\-]\d{2}:\d{2})\s+[A-Z]+\s+.+$/',
+        '/^\{.*"(?:timestamp|time|datetime)"\s*:\s*"[^"]+".*"(?:level|severity)"\s*:\s*"[^"]+".*"(?:message|msg|log)"\s*:\s*"[^"]+".*\}$/i',
         '/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+(ERROR|WARNING|INFO|DEBUG|CRITICAL|NOTICE)\b/i',
         '/^\[\d{2}-[A-Za-z]{3}-\d{4}\s+\d{2}:\d{2}:\d{2}\]\s+[A-Z]+:/',
         '/^[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\S+\s+[\w\-\.\/]+(?:\[\d+\])?:/',
@@ -236,11 +302,110 @@ function parseLogEntryUsingFormat(string $entry, string $format): ?array
                 'datetime' => $datetime,
                 'date'     => substr($datetime, 0, 10),
                 'time'     => substr($datetime, 11, 8),
-                'level'    => strtoupper($matches['level']),
+                'level'    => normalizeLogLevel($matches['level']),
                 'message'  => $appendContinuation($matches['message']),
                 'raw'      => $entry,
                 'format'   => 'custom_bracket',
             ];
+        }
+    }
+
+    if ($format === 'laravel') {
+        $pattern = '/^\[(?<datetime>\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})\]\s+(?<channel>[\w\-.]+)\.(?<level>ERROR|WARNING|INFO|DEBUG|CRITICAL|NOTICE):\s+(?<message>.+)$/i';
+
+        if (preg_match($pattern, $firstLine, $matches)) {
+            $datetime = $matches['datetime'];
+            $message = '[' . $matches['channel'] . '] ' . $matches['message'];
+
+            return [
+                'datetime' => $datetime,
+                'date'     => substr($datetime, 0, 10),
+                'time'     => substr($datetime, 11, 8),
+                'level'    => normalizeLogLevel($matches['level']),
+                'message'  => $appendContinuation($message),
+                'raw'      => $entry,
+                'format'   => 'laravel',
+            ];
+        }
+    }
+
+    if ($format === 'apache_error') {
+        $pattern = '/^\[(?<datetime>[A-Z][a-z]{2}\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4})\]\s+\[(?<level>error|warn|warning|info|debug|critical|notice)\]\s+(?<message>.+)$/i';
+
+        if (preg_match($pattern, $firstLine, $matches)) {
+            $dateTime = convertApacheErrorDateTime($matches['datetime']);
+
+            return buildParsedRowFromDateTime($dateTime, $matches['level'], $appendContinuation($matches['message']), $entry, 'apache_error');
+        }
+    }
+
+    if ($format === 'nginx_error') {
+        $pattern = '/^(?<datetime>\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}:\d{2})\s+\[(?<level>error|warn|warning|info|debug|critical|notice)\]\s+(?<message>.+)$/i';
+
+        if (preg_match($pattern, $firstLine, $matches)) {
+            $dateTime = convertDateTimeByFormats($matches['datetime'], ['Y/m/d H:i:s']);
+
+            return buildParsedRowFromDateTime($dateTime, $matches['level'], $appendContinuation($matches['message']), $entry, 'nginx_error');
+        }
+    }
+
+    if ($format === 'java_log') {
+        $pattern = '/^(?<datetime>\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2},\d{3})\s+(?<level>[A-Z]+)\s+\[(?<thread>[^\]]+)\]\s+(?<logger>[\w.$-]+)\s+-\s+(?<message>.+)$/';
+
+        if (preg_match($pattern, $firstLine, $matches)) {
+            $dateTime = convertDateTimeByFormats($matches['datetime'], ['Y-m-d H:i:s,u', 'Y-m-d H:i:s,v']);
+            $message = '[' . $matches['thread'] . '] ' . $matches['logger'] . ' - ' . $matches['message'];
+
+            return buildParsedRowFromDateTime($dateTime, $matches['level'], $appendContinuation($message), $entry, 'java_log');
+        }
+    }
+
+    if ($format === 'iso8601_level') {
+        $pattern = '/^(?<datetime>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+\-]\d{2}:\d{2}))\s+(?<level>[A-Z]+)\s+(?<message>.+)$/i';
+
+        if (preg_match($pattern, $firstLine, $matches)) {
+            $dateTime = convertDateTimeByFormats($matches['datetime'], [DateTimeInterface::ATOM, 'Y-m-d\TH:i:s.vP', 'Y-m-d\TH:i:s.uP']);
+
+            return buildParsedRowFromDateTime($dateTime, $matches['level'], $appendContinuation($matches['message']), $entry, 'iso8601_level');
+        }
+    }
+
+    if ($format === 'json_log') {
+        $decoded = json_decode($firstLine, true);
+
+        if (is_array($decoded)) {
+            $dateValue = '';
+
+            foreach (['timestamp', 'time', 'datetime'] as $key) {
+                if (isset($decoded[$key]) && is_string($decoded[$key])) {
+                    $dateValue = $decoded[$key];
+                    break;
+                }
+            }
+
+            $levelValue = '';
+
+            foreach (['level', 'severity'] as $key) {
+                if (isset($decoded[$key]) && is_string($decoded[$key])) {
+                    $levelValue = $decoded[$key];
+                    break;
+                }
+            }
+
+            $messageValue = '';
+
+            foreach (['message', 'msg', 'log'] as $key) {
+                if (isset($decoded[$key]) && is_string($decoded[$key])) {
+                    $messageValue = $decoded[$key];
+                    break;
+                }
+            }
+
+            if ($dateValue !== '' && $levelValue !== '' && $messageValue !== '') {
+                $dateTime = convertDateTimeByFormats($dateValue, [DateTimeInterface::ATOM, 'Y-m-d H:i:s', 'Y-m-d\TH:i:s.vP', 'Y-m-d\TH:i:s.uP']);
+
+                return buildParsedRowFromDateTime($dateTime, $levelValue, $appendContinuation($messageValue), $entry, 'json_log');
+            }
         }
     }
 
@@ -254,7 +419,7 @@ function parseLogEntryUsingFormat(string $entry, string $format): ?array
                 'datetime' => $convertedDate !== '' ? $convertedDate . ' ' . $matches['time'] : '',
                 'date'     => $convertedDate,
                 'time'     => $matches['time'],
-                'level'    => strtoupper($matches['level']),
+                'level'    => normalizeLogLevel($matches['level']),
                 'message'  => $appendContinuation($matches['message']),
                 'raw'      => $entry,
                 'format'   => 'php_error',
@@ -291,7 +456,7 @@ function parseLogEntryUsingFormat(string $entry, string $format): ?array
                 'datetime' => '',
                 'date'     => '',
                 'time'     => '',
-                'level'    => strtoupper($matches['level']),
+                'level'    => normalizeLogLevel($matches['level']),
                 'message'  => $appendContinuation($matches['message']),
                 'raw'      => $entry,
                 'format'   => 'level_colon',
@@ -307,7 +472,7 @@ function parseLogEntryUsingFormat(string $entry, string $format): ?array
                 'datetime' => '',
                 'date'     => '',
                 'time'     => '',
-                'level'    => strtoupper($matches['level']),
+                'level'    => normalizeLogLevel($matches['level']),
                 'message'  => $appendContinuation($matches['message']),
                 'raw'      => $entry,
                 'format'   => 'bracket_level',
@@ -325,7 +490,7 @@ function parseLogEntryUsingFormat(string $entry, string $format): ?array
                 'datetime' => $datetime,
                 'date'     => substr($datetime, 0, 10),
                 'time'     => substr($datetime, 11, 8),
-                'level'    => strtoupper($matches['level']),
+                'level'    => normalizeLogLevel($matches['level']),
                 'message'  => $appendContinuation($matches['message']),
                 'raw'      => $entry,
                 'format'   => 'custom_space_level',
@@ -406,6 +571,12 @@ function detectLogFormat(string $filePath): string
 {
     $formats = [
         'custom_bracket' => '/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+\[[A-Z]+\]\s+.+$/',
+        'laravel' => '/^\[\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\]\s+[\w\-.]+\.(ERROR|WARNING|INFO|DEBUG|CRITICAL|NOTICE):\s+.+$/i',
+        'apache_error' => '/^\[[A-Z][a-z]{2}\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}\]\s+\[(error|warn|warning|info|debug|critical|notice)\]\s+.+$/i',
+        'nginx_error' => '/^\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}:\d{2}\s+\[(error|warn|warning|info|debug|critical|notice)\]\s+\d+\#\d+:\s+.+$/i',
+        'java_log' => '/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2},\d{3}\s+[A-Z]+\s+\[[^\]]+\]\s+[\w.$-]+\s+-\s+.+$/',
+        'iso8601_level' => '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+\-]\d{2}:\d{2})\s+[A-Z]+\s+.+$/i',
+        'json_log' => '/^\{.*"(?:timestamp|time|datetime)"\s*:\s*"[^"]+".*"(?:level|severity)"\s*:\s*"[^"]+".*"(?:message|msg|log)"\s*:\s*"[^"]+".*\}$/i',
         'php_error' => '/^\[\d{2}-[A-Za-z]{3}-\d{4}\s+\d{2}:\d{2}:\d{2}\]\s+[A-Z]+:\s+.+$/',
         'syslog' => '/^[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\S+\s+[\w\-\.\/]+(?:\[\d+\])?:\s+.+$/',
         'level_colon' => '/^(ERROR|WARNING|INFO|DEBUG|CRITICAL|NOTICE):\s+.+$/i',
@@ -460,6 +631,12 @@ function getFormatDisplayName(string $format): string
     return match ($format) {
         'mixed' => 'Jaukts vairāku formātu logs',
         'custom_bracket' => 'Pielāgots formāts ar [LEVEL]',
+        'laravel' => 'Laravel log formāts',
+        'apache_error' => 'Apache error log formāts',
+        'nginx_error' => 'Nginx error log formāts',
+        'java_log' => 'Java log formāts',
+        'iso8601_level' => 'ISO-8601 formāts ar līmeni',
+        'json_log' => 'JSON log formāts',
         'php_error' => 'PHP kļūdu log formāts',
         'syslog' => 'Syslog formāts',
         'level_colon' => 'Formāts LEVEL: ziņa',

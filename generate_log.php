@@ -16,6 +16,12 @@ if ($totalEntries < 1) {
  */
 $supportedFormats = [
     'custom_bracket',
+    'laravel',
+    'apache_error',
+    'nginx_error',
+    'java_log',
+    'iso8601_level',
+    'json_log',
     'php_error',
     'syslog',
     'level_colon',
@@ -102,6 +108,21 @@ function formatSyslogDate(int $timestamp): string
     return date('M j H:i:s', $timestamp);
 }
 
+function formatApacheErrorDate(int $timestamp): string
+{
+    return date('D M d H:i:s Y', $timestamp);
+}
+
+function formatJavaLogDate(int $timestamp): string
+{
+    return sprintf('%s,%03d', date('Y-m-d H:i:s', $timestamp), rand(0, 999));
+}
+
+function formatIso8601LogDate(int $timestamp): string
+{
+    return gmdate('Y-m-d\TH:i:s\Z', $timestamp);
+}
+
 function buildLogEntryLine(
     string $format,
     int $timestamp,
@@ -116,6 +137,16 @@ function buildLogEntryLine(
 ): string {
     return match ($format) {
         'custom_bracket' => sprintf('%s [%s] %s from %s', date('Y-m-d H:i:s', $timestamp), $level, $message, $ip),
+        'laravel' => sprintf('[%s] local.%s: %s from %s', date('Y-m-d H:i:s', $timestamp), $level, $message, $ip),
+        'apache_error' => sprintf('[%s] [%s] %s from %s', formatApacheErrorDate($timestamp), strtolower($level), $message, $ip),
+        'nginx_error' => sprintf('%s [%s] 1204#0: *17 %s, client: %s, server: localhost, request: "GET / HTTP/1.1"', date('Y/m/d H:i:s', $timestamp), strtolower($level === 'WARNING' ? 'warn' : $level), $message, $ip),
+        'java_log' => sprintf('%s %s [main] com.example.LogViewer - %s from %s', formatJavaLogDate($timestamp), $level === 'NOTICE' ? 'INFO' : $level, $message, $ip),
+        'iso8601_level' => sprintf('%s %s %s from %s', formatIso8601LogDate($timestamp), $level === 'NOTICE' ? 'INFO' : $level, $message, $ip),
+        'json_log' => json_encode([
+            'timestamp' => formatIso8601LogDate($timestamp),
+            'level' => strtolower($level === 'WARNING' ? 'warn' : ($level === 'NOTICE' ? 'info' : $level)),
+            'message' => $message . ' from ' . $ip,
+        ], JSON_UNESCAPED_SLASHES),
         'php_error' => sprintf('[%s] %s: %s from %s', formatPhpErrorDate($timestamp), $level, $message, $ip),
         'syslog' => sprintf('%s server %s[%d]: %s from %s', formatSyslogDate($timestamp), $services[array_rand($services)], rand(100, 9999), $message, $ip),
         'level_colon' => sprintf('%s: %s from %s', $level, $message, $ip),
@@ -147,7 +178,7 @@ function getRandomBaseFormat(array $supportedFormats): string
 
 function shouldCreateContinuationLines(string $format): bool
 {
-    return !in_array($format, ['apache_access', 'unknown'], true);
+    return !in_array($format, ['apache_access', 'json_log', 'unknown'], true);
 }
 
 function writeShowcaseLogs(
@@ -164,6 +195,12 @@ function writeShowcaseLogs(
 ): void {
     $showcaseFormats = [
         'custom_bracket',
+        'laravel',
+        'apache_error',
+        'nginx_error',
+        'java_log',
+        'iso8601_level',
+        'json_log',
         'php_error',
         'syslog',
         'level_colon',

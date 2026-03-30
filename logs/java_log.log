@@ -1,0 +1,48 @@
+2025-01-01 00:00:01,621 CRITICAL [main] com.example.LogViewer - Login failed because password is invalid from 143.110.26.115
+2025-01-01 00:00:02,620 INFO [main] com.example.LogViewer - Session expired for user from 197.41.131.25
+Session expired for user from 197.41.131.25
+Remote host responded slowly
+Worker picked up the same task again
+Session expired for user from 197.41.131.25
+2025-01-01 00:00:03,993 DEBUG [main] com.example.LogViewer - API request failed from 157.187.92.12
+2025-01-01 00:00:04,673 INFO [main] com.example.LogViewer - Payment service timeout from 196.104.130.63
+Payment service timeout from 196.104.130.63
+Payment service timeout from 196.104.130.63
+Payment service timeout from 196.104.130.63
+2025-01-01 00:00:05,330 INFO [main] com.example.LogViewer - Payment service timeout from 14.32.135.48
+2025-01-01 00:00:06,373 WARNING [main] com.example.LogViewer - Background task completed from 172.156.18.138
+Request payload stored for review
+Background task completed from 172.156.18.138
+2025-01-01 00:00:07,687 DEBUG [main] com.example.LogViewer - Memory usage is increasing from 153.79.20.199
+Retrying operation...
+Additional debug information available
+Retrying operation...
+Memory usage is increasing from 153.79.20.199
+Transaction queued for later processing
+2025-01-01 00:00:08,673 CRITICAL [main] com.example.LogViewer - Login failed because password is invalid from 63.81.243.109
+Worker picked up the same task again
+Login failed because password is invalid from 63.81.243.109
+Stack trace line: module/controller.php:61
+Login failed because password is invalid from 63.81.243.109
+Connection reopened
+2025-01-01 00:00:09,761 DEBUG [main] com.example.LogViewer - Session expired for user from 193.235.246.135
+2025-01-01 00:00:10,682 CRITICAL [main] com.example.LogViewer - File uploaded successfully from 133.181.50.14
+2025-01-01 00:00:11,956 DEBUG [main] com.example.LogViewer - Payment service timeout from 4.228.155.224
+Connection reopened
+Remote host responded slowly
+Payment service timeout from 4.228.155.224
+Stack trace line: module/service.php:184
+Payment service timeout from 4.228.155.224
+2025-01-01 00:00:12,003 ERROR [main] com.example.LogViewer - API request failed from 147.223.143.104
+2025-01-01 00:00:13,450 CRITICAL [main] com.example.LogViewer - Session expired for user from 46.52.208.82
+2025-01-01 00:00:14,737 INFO [main] com.example.LogViewer - User logged in successfully from 208.179.88.214
+Stack trace line: module/service.php:184
+User logged in successfully from 208.179.88.214
+User logged in successfully from 208.179.88.214
+Retrying operation...
+2025-01-01 00:00:15,431 DEBUG [main] com.example.LogViewer - Background task completed from 196.248.178.99
+2025-01-01 00:00:16,939 INFO [main] com.example.LogViewer - Worker heartbeat from 81.49.107.12
+2025-01-01 00:00:17,286 WARNING [main] com.example.LogViewer - Payment service timeout from 169.35.158.32
+2025-01-01 00:00:18,385 INFO [main] com.example.LogViewer - Payment service timeout from 128.6.243.244
+2025-01-01 00:00:19,499 ERROR [main] com.example.LogViewer - API request failed from 226.214.115.131
+2025-01-01 00:00:20,090 INFO [main] com.example.LogViewer - Memory usage is increasing from 223.187.249.61

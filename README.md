@@ -6,7 +6,7 @@ Vienkārša PHP programma log failu apskatei, filtrēšanai un pamata statistika
 
 - Nolasa log failu no `logs/` mapes.
 - Automātiski mēģina noteikt loga formātu.
-- Atbalsta vairākus formātus, tai skaitā `custom_bracket`, `php_error`, `syslog`, `apache_access` un jauktus logus.
+- Atbalsta vairākus formātus, tai skaitā `custom_bracket`, `laravel`, `apache_error`, `nginx_error`, `java_log`, `iso8601_level`, `json_log`, `php_error`, `syslog`, `apache_access` un jauktus logus.
 - Ļauj filtrēt ierakstus pēc datuma, laika, līmeņa un teksta meklēšanas.
 - Parāda kopsavilkumu un statistiku par atrastajiem ierakstiem.
 - Iekļauts testa logu ģenerators lieliem failiem.
@@ -57,6 +57,12 @@ Komandas parametri:
 Pieejamie formāti:
 
 - `custom_bracket`
+- `laravel`
+- `apache_error`
+- `nginx_error`
+- `java_log`
+- `iso8601_level`
+- `json_log`
 - `php_error`
 - `syslog`
 - `level_colon`

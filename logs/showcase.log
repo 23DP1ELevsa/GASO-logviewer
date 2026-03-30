@@ -1,0 +1,45 @@
+2025-01-01 00:00:01 [CRITICAL] Database connection failed from 106.64.46.234
+2025-01-01 00:00:02 [INFO] Memory usage is increasing from 167.215.101.64
+2025-01-01 00:00:03 [CRITICAL] Memory usage is increasing from 175.146.203.41
+2025-01-01 00:00:04 [WARNING] Payment service timeout from 237.15.188.134
+2025-01-01 00:00:05 [DEBUG] Session expired for user from 187.75.136.252
+2025-01-01 00:00:06 [DEBUG] Memory usage is increasing from 183.42.52.95
+2025-01-01 00:00:07 [WARNING] Disk usage is above 80 percent from 178.199.55.144
+2025-01-01 00:00:08 [WARNING] Session expired for user from 106.20.247.129
+
+[2025-01-01 00:00:09] local.DEBUG: Memory usage is increasing from 159.240.111.75
+[2025-01-01 00:00:10] local.NOTICE: Disk usage is above 80 percent from 47.76.54.75
+[2025-01-01 00:00:11] local.ERROR: Login failed because password is invalid from 129.117.133.214
+[2025-01-01 00:00:12] local.ERROR: Cache refreshed from 196.237.78.237
+[2025-01-01 00:00:13] local.WARNING: Cache refreshed from 94.68.213.181
+[2025-01-01 00:00:14] local.ERROR: Payment service timeout from 9.8.199.171
+[2025-01-01 00:00:15] local.INFO: Database connection failed from 181.140.208.17
+[2025-01-01 00:00:16] local.CRITICAL: Worker heartbeat from 30.205.32.66
+
+[Wed Jan 01 00:00:17 2025] [notice] Payment service timeout from 180.146.54.207
+[Wed Jan 01 00:00:18 2025] [notice] Disk usage is above 80 percent from 218.215.140.228
+[Wed Jan 01 00:00:19 2025] [info] Cache refreshed from 213.165.52.247
+[Wed Jan 01 00:00:20 2025] [info] Disk usage is above 80 percent from 200.110.202.110
+[Wed Jan 01 00:00:21 2025] [notice] Memory usage is increasing from 5.11.27.120
+[Wed Jan 01 00:00:22 2025] [error] Background task completed from 72.177.165.203
+[Wed Jan 01 00:00:23 2025] [warning] Session expired for user from 202.248.226.132
+[Wed Jan 01 00:00:24 2025] [debug] File uploaded successfully from 234.190.2.93
+
+2025/01/01 00:00:25 [critical] 1204#0: *17 Database connection failed, client: 201.218.21.241, server: localhost, request: "GET / HTTP/1.1"
+2025/01/01 00:00:26 [error] 1204#0: *17 User logged in successfully, client: 162.47.19.23, server: localhost, request: "GET / HTTP/1.1"
+2025/01/01 00:00:27 [critical] 1204#0: *17 Disk usage is above 80 percent, client: 109.170.91.135, server: localhost, request: "GET / HTTP/1.1"
+2025/01/01 00:00:28 [info] 1204#0: *17 Login failed because password is invalid, client: 120.187.227.224, server: localhost, request: "GET / HTTP/1.1"
+2025/01/01 00:00:29 [info] 1204#0: *17 Worker heartbeat, client: 68.208.82.205, server: localhost, request: "GET / HTTP/1.1"
+2025/01/01 00:00:30 [critical] 1204#0: *17 Disk usage is above 80 percent, client: 23.246.203.26, server: localhost, request: "GET / HTTP/1.1"
+2025/01/01 00:00:31 [info] 1204#0: *17 Database connection failed, client: 79.35.168.118, server: localhost, request: "GET / HTTP/1.1"
+2025/01/01 00:00:32 [critical] 1204#0: *17 Worker heartbeat, client: 210.189.232.94, server: localhost, request: "GET / HTTP/1.1"
+
+2025-01-01 00:00:33,319 DEBUG [main] com.example.LogViewer - Memory usage is increasing from 71.142.204.192
+2025-01-01 00:00:34,187 CRITICAL [main] com.example.LogViewer - Memory usage is increasing from 252.222.163.15
+2025-01-01 00:00:35,118 CRITICAL [main] com.example.LogViewer - Database connection failed from 214.186.189.74
+2025-01-01 00:00:36,126 CRITICAL [main] com.example.LogViewer - User logged in successfully from 97.21.169.221
+2025-01-01 00:00:37,139 DEBUG [main] com.example.LogViewer - User logged in successfully from 71.105.184.111
+2025-01-01 00:00:38,013 INFO [main] com.example.LogViewer - Disk usage is above 80 percent from 11.17.242.67
+2025-01-01 00:00:39,694 CRITICAL [main] com.example.LogViewer - File uploaded successfully from 119.100.156.217
+2025-01-01 00:00:40,094 DEBUG [main] com.example.LogViewer - Cache refreshed from 224.213.237.122
+
